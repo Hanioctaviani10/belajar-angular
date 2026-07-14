@@ -1,0 +1,12 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "primeicons/primeicons.css";
+
+
+/* MARK: General Styles */
+.bg-img {
+  background-image: url('/media/bg-general.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
