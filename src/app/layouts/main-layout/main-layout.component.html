@@ -1,0 +1,16 @@
+<div class="flex relative h-screen overflow-hidden">
+  <div class="fixed w-full lg:min-h-screen lg:w-64 top-0 left-0 right-0 bg-white z-10">
+    <app-sidebar></app-sidebar>
+  </div>
+
+  <div class="relative w-full flex flex-col lg:ml-64 z-2 lg:pb-0 overflow-y-auto bg-[#F8F9FA]">
+    <div class="w-full transition-all duration-300">
+
+      <!-- <div class="hidden lg:block">
+        <app-header></app-header>
+      </div> -->
+
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

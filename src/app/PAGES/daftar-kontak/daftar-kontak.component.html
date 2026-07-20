@@ -1,0 +1,36 @@
+<div class="px-5 py-10 max-w-7xl mx-auto">
+  <div class="flex items-center justify-between mb-5">
+    <p class="text-2xl leading-none font-semibold text-primary">
+      {{ showForm ? 'Tambah Kontak' : 'Daftar Kontak' }}
+    </p>
+
+    @if (!showForm) {
+      <app-button variant="primary" (click)="toggleForm()">
+        <i class="pi pi-plus"></i> Tambah
+      </app-button>
+    }
+  </div>
+
+  @if (showForm) {
+    <form [formGroup]="form" class="mb-5 rounded-2xl bg-white p-4 shadow border border-solid border-primary">
+      <div class="flex flex-col gap-3">
+        <input-text formControlName="name" [label]="'Nama'" placeholder="Masukkan Nama"></input-text>
+        <input-text type="email" formControlName="email" [label]="'Email'" placeholder="Masukkan Email"></input-text>
+        <input-text type="number" formControlName="phone" [label]="'Nomor Handphone'" placeholder="Masukkan Nomor Handphone"></input-text>
+
+        <div class="flex justify-end gap-2 mt-4">
+          <app-button variant="secondary" (click)="showForm = false">
+            Batal
+          </app-button>
+
+          <app-button>
+            Simpan
+          </app-button>
+        </div>
+      </div>
+    </form>
+  } @else {
+    <app-contact-list></app-contact-list>
+  }
+
+</div>

@@ -67,7 +67,7 @@ export class ButtonComponent implements OnInit {
   get variantClass() {
     switch (this.variant) {
       case 'primary':
-        return '!bg-[#206EE1] !border-[#206EE1] text-white hover:!bg-[#206EE1]/90';
+        return '!bg-primary !border-primary text-white hover:!bg-primary/90';
       case 'success':
         return '!bg-[#15A244] !border-[#15A244] text-white hover:!bg-[#13b248]';
       case 'warning':

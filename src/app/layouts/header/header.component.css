@@ -1,0 +1,13 @@
+.header {
+  position: fixed;
+  top: 0;
+  width: calc(100% - 256px);
+  z-index: 9999;
+  background-color: white;
+  border-bottom: 1px solid #EBEBEB;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  height: 80px;
+}

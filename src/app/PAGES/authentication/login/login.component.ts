@@ -14,7 +14,7 @@ import { AuthService } from '@api/auth/auth.service';
     CommonModule,
     ReactiveFormsModule,
     FormsModule,
-    InputTextComponent, 
+    InputTextComponent,
     ButtonComponent
   ],
 })
@@ -49,7 +49,7 @@ export class LoginComponent implements OnInit {
     this.helper.showLoading();
     this.auth.post_login(this.form.value)
     .then(() => {
-      this.helper.routerLink('/dashboard');
+      this.helper.routerLink('/u/dashboard');
     }).catch((err: any) => {
       const data: Popup_m = {
         title: 'Gagal Masuk ke Akun',

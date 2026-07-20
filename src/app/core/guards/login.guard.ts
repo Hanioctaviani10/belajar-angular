@@ -17,7 +17,7 @@ export const loginGuard: CanActivateFn = (route, state) => {
       if (token) {
 
 
-        router.navigateByUrl('/home');
+        router.navigateByUrl('/u/dashboard');
         // helper.showPopup(
         //   'error',
         //   'Maaf',

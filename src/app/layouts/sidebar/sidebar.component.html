@@ -1,0 +1,167 @@
+<!-- DESKTOP -->
+<div class="hidden lg:block py-5 px-4 relative h-screen overflow-y-auto border-r border-[#EBEBEB]">
+  <ng-container *ngTemplateOutlet="sidebar"></ng-container>
+</div>
+
+
+<!-- MOBILE -->
+<div class="block lg:hidden">
+  <div class="flex items-center justify-between w-full h-12.5 px-4">
+    <img src="media/logo.png" alt="Logo Familia" width="150" />
+
+    <button (click)="toggleSidebarMobile()" class="focus:outline-none text-[#272727]">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round"
+        stroke-linejoin="round">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <div *ngIf="sidebarOpen" (click)="toggleSidebarMobile()" class="fixed inset-0 bg-[#0000004c] z-40"></div>
+
+  <!-- Slide-in Side Menu -->
+  <div
+    class="fixed top-0 left-0 w-80 h-full bg-white shadow-lg z-50 transform transition-transform duration-300 ease-in-out"
+    [ngClass]="{ '-translate-x-full': !sidebarOpen, 'translate-x-0': sidebarOpen }">
+    <div class="px-4.5 py-3">
+      <div class="flex items-center">
+
+        <img src="media/logo.png" routerLink="/" width="150" />
+
+        <div class="ml-auto">
+          <i class="pi pi-times text-[#272727] text-[12px] text-xs! font-bold! cursor-pointer"
+            (click)="toggleSidebarMobile()"></i>
+        </div>
+      </div>
+    </div>
+    <hr class="border-[#E4E7EC]" />
+    <div class="p-3.5 overflow-auto h-[calc(100vh-50px)] flex flex-col z-100">
+      <ng-container>
+        <ng-container *ngTemplateOutlet="sidebar"></ng-container>
+      </ng-container>
+
+      <app-button variant="danger" class="mt-auto w-full" (click)="onLogout()">Logout</app-button>
+    </div>
+  </div>
+
+</div>
+
+
+<ng-template #sidebar>
+
+  <aside>
+    <div class="flex flex-col gap-2 mb-6">
+      <img src="media/logo.png" alt="Logo Elogia" class="hidden lg:block w-[80%]" />
+      <p class="text-xs text-gray font-medium">{{ vendorName }}</p>
+    </div>
+
+    <div class="flex flex-col space-y-1.5">
+      @for (i of menuItems; track $index) {
+        @if (!i.path) {
+          <ng-container *ngTemplateOutlet="title; context: { item: i }"></ng-container>
+        } @else {
+          <!-- MARK:SINGLE -->
+          @if (i.submenu.length == 0) {
+
+            @if (i?.only && i?.only?.length > 0) {
+              <ng-template [ngxPermissionsOnly]="i.only">
+                <ng-container *ngTemplateOutlet="single; context: { item: i }"></ng-container>
+              </ng-template>
+            } @else {
+              <ng-container *ngTemplateOutlet="single; context: { item: i }"></ng-container>
+            }
+          }
+
+          <!-- MARK:DROPDOWN -->
+          @if (i.submenu.length > 0) {
+            @if (i?.only && i?.only?.length > 0) {
+              <ng-template [ngxPermissionsOnly]="i.only">
+                <ng-container *ngTemplateOutlet="menu_dropdown; context: { item: i }"></ng-container>
+              </ng-template>
+            } @else {
+              <ng-container *ngTemplateOutlet="menu_dropdown; context: { item: i }"></ng-container>
+            }
+          }
+        }
+      }
+    </div>
+
+  </aside>
+
+</ng-template>
+
+
+<ng-template #title let-item="item">
+  <hr class="border-[#E4E7EC] my-2.5 first-child:border-none" />
+  <p class="text-[#6A7B8C] text-[18px] font-bold mb-1.5">{{item.title}}</p>
+</ng-template>
+
+
+<ng-template #menu_dropdown let-item="item">
+  <!-- Button -->
+  <button (click)="toggleMenu(item.slug, item.submenu)" [ngClass]="{'active': menuOpen == item.slug }" class="menus">
+    <div class="flex gap-2 items-center">
+      <!-- icon -->
+      @if (item.iconType == 'icon') {
+      <i [class]="`pi text-[18px]! ${item.icon}`"></i>
+      } @else {
+      <img [src]="item.icon" class="w-5">
+      }
+
+      <p class="flex-1 text-sm mr-2 text-left font-medium">
+        {{item.title}}
+      </p>
+    </div>
+
+    <i class="pi text-[18px]!"
+      [ngClass]="{'pi-angle-down': !isMenuOpened(item.slug), 'pi-angle-up': isMenuOpened(item.slug)}"></i>
+  </button>
+
+  <!-- Submenu -->
+  @for (i of item.submenu; track $index) {
+
+      @if(i?.show ? i.show() : true) {
+
+      <!-- Session disini -->
+      @if(i?.only && i?.only?.length > 0){
+        <ng-template [ngxPermissionsOnly]="i.only">
+          @if (isMenuOpened(item.slug)) {
+            <div class="submenus" routerLinkActive="active" [routerLink]="i.path">
+              <p class="flex-1 text-sm mr-2 text-left font-medium">
+                {{i.title}}
+              </p>
+            </div>
+          }
+        </ng-template>
+      } @else {
+        @if (isMenuOpened(item.slug)) {
+          <div class="submenus" routerLinkActive="active" [routerLink]="i.path">
+            <p class="flex-1 text-sm mr-2 text-left font-medium">
+              {{ i.title }}
+            </p>
+          </div>
+        }
+      }
+    }
+  }
+
+</ng-template>
+
+
+<ng-template #single let-item="item">
+  <div class="menus" routerLinkActive="active" [routerLink]="item.path" (click)="closeSidebarMobile()">
+    <!-- icon -->
+    <div class="flex gap-2 items-center">
+      @if (item.iconType == 'icon') {
+        <i [class]="`pi text-[18px]! ${item.icon}`"></i>
+      }
+      @else {
+        <img [src]="item.icon" class="text-red-500! w-5">
+      }
+
+      <p class="flex-1 text-sm mr-2 text-left font-medium">
+        {{item.title}}
+      </p>
+    </div>
+  </div>
+</ng-template>

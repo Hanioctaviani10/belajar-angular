@@ -1,21 +1,26 @@
 import { Routes } from '@angular/router';
 import { authGuard } from '@core/guards/auth.guard';
+import { MainLayoutComponent } from './layouts/main-layout/main-layout.component';
+import { MainLayoutRoutes } from './layouts/main-layout.routes';
+import { loginGuard } from '@core/guards/login.guard';
 
 export const routes: Routes = [
     {
-        path: '',
-        redirectTo: 'login',
-        pathMatch: 'full'
+      path: '',
+      redirectTo: 'login',
+      pathMatch: 'full'
     },
     {
-        path: 'dashboard',
-        loadComponent: () => import('./PAGES/dashboard/dashboard.component').then(m => m.DashboardComponent),
-        canActivate: [authGuard]
+      path: 'u',
+      canActivate: [authGuard],
+      component: MainLayoutComponent,
+      children: MainLayoutRoutes
     },
 
     //MARK: AUTHENTICATION
     {
         path: 'login',
+        canActivate: [loginGuard],
         loadComponent: () => import('./PAGES/authentication/login/login.component').then(m => m.LoginComponent)
     },
 

@@ -1,0 +1,40 @@
+@reference "tailwindcss";
+
+.menus {
+  @apply flex justify-between items-center rounded-lg p-3 text-[#5C5C5C] cursor-pointer relative;
+}
+
+.menus:hover{
+  background-color: #E3FDF0;
+}
+
+.menus:hover p, .menus:hover i, .menus:hover img{
+  color: #171717 !important;
+  filter: brightness(0) saturate(100%) invert(9%);
+}
+
+.submenus{
+  @apply text-[#6A7B8C] ml-[32px] flex items-center text-[14px]
+    px-[12px] py-[10px] cursor-pointer rounded-full hover:bg-[#2880DB1F]  hover:font-semibold;
+}
+
+.active {
+  background-color: #E3FDF0;
+}
+.active p, .active i, .active img {
+  filter: brightness(0) saturate(100%) invert(9%);
+  color: #171717 !important;
+}
+
+.menus.active::before,
+.menus:hover::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  background: #00BFA6;
+  border-top-right-radius: 100px;
+  border-bottom-right-radius: 100px;
+}
