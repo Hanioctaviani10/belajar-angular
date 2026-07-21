@@ -34,7 +34,7 @@ export class DaftarKontakComponent implements OnInit {
     this.form = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(3)]],
       email: ['', [Validators.required, emailPatternValidator()]],
-      phone: ['', [Validators.required]],
+      phone: ['', [Validators.required, Validators.pattern(/^[0-9]+$/)]],
     });
   }
 
