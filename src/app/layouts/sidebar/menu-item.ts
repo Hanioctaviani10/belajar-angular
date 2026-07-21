@@ -8,7 +8,7 @@ export const ROUTES_menu: Route_m[] = [
 
   {
     path: '/u/dashboard',
-    title: 'Overview',
+    title: 'Dashboard',
     permissions: false,
     slug: 'dashboard',
     icon: '',
