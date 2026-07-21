@@ -12,8 +12,7 @@
   </div>
 
   <div class="flex items-center gap-3">
-    <app-button variant="ghost" class="px-0!" (click)="toggleFavorite()">
-      <!-- <i class="pi {{contact.isFavorite}} ? 'pi-star-fill' : 'pi-star'"></i> -->
+    <app-button variant="outline-primary" (click)="toggleFavorite()">
       @if (contact?.isFavorite) {
         <i class="pi pi-star-fill"></i>
       } @else {
@@ -21,7 +20,7 @@
       }
     </app-button>
 
-    <app-button variant="ghost" class="px-0!" (click)="deleteData(contact?.id)">
+    <app-button variant="danger" (click)="deleteData(contact?.id)">
       <i class="pi pi-times"></i>
     </app-button>
   </div>
