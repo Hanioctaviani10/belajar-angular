@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { ContactListComponent } from "@shared/widgets/contact-list/contact-list.component";
 import { ButtonComponent } from "@shared/ui/button/button.component";
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { emailPatternValidator } from '@shared/utils/validator_pattern';
 import { InputTextComponent } from "@shared/ui/input-text/input-text.component";
+import { ContactListComponent } from './component/contactList/contactList.component';
+import { Entity_Contact } from '@core/models/entities/contact.entity';
 
 @Component({
   selector: 'app-daftar-kontak',
@@ -39,6 +40,14 @@ export class DaftarKontakComponent implements OnInit {
 
   toggleForm() {
     this.showForm = !this.showForm;
+  }
+
+  onSubmit() {
+    const id = Date.now();
+    const createdAt = new Date().toLocaleDateString('id-ID');
+    Entity_Contact.add({...this.form?.getRawValue(), id: id, createdAt: createdAt})
+
+    this.toggleForm();
   }
 
 }
