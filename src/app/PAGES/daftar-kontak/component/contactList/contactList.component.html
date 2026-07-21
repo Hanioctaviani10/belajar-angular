@@ -1,3 +1,9 @@
-@for(item of contactList().value; track $index) {
-  <app-contactCard [contact]="item" (onDelete)="onDelete($event)"></app-contactCard>
-}
+<div class="flex flex-col gap-4">
+  @for(item of contactList().value; track $index) {
+    <app-contactCard [contact]="item" (onDelete)="onDelete($event)"></app-contactCard>
+  } @empty {
+    <div class="text-center">
+      No Data Available
+    </div>
+  }
+</div>

@@ -10,14 +10,7 @@ import { ButtonComponent } from '@shared/ui/button/button.component';
 })
 export class ContactCardComponent implements OnInit {
 
-  @Input() contact: Contact_m = {
-    id: '',
-    name: '',
-    email: '',
-    phone: 0,
-    isFavorite: false,
-    createdAt: ''
-  };
+  @Input() contact?: Contact_m;
   @Output() onDelete = new EventEmitter<string>();
 
   constructor() { }
