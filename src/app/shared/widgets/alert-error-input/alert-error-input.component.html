@@ -92,3 +92,11 @@
   </div>
 </small>
 }
+
+@if (hasError('pattern')) {
+<small class="text-[#eb5757]">
+  <div class="w-full my-2 bg-red-100 rounded-[4px] px-[12px] py-[4px]">
+    Format {{label}} tidak valid
+  </div>
+</small>
+}
