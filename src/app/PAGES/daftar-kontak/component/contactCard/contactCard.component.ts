@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Contact_m, Entity_Contact } from '@core/models/entities/contact.entity';
 import { ButtonComponent } from '@shared/ui/button/button.component';
 
@@ -6,7 +6,8 @@ import { ButtonComponent } from '@shared/ui/button/button.component';
   selector: 'app-contactCard',
   templateUrl: './contactCard.component.html',
   styleUrls: ['./contactCard.component.css'],
-  imports: [ButtonComponent]
+  imports: [ButtonComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ContactCardComponent implements OnInit {
 
