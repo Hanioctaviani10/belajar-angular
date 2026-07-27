@@ -8,11 +8,11 @@ const routes: Routes = [
   },
   {
     path: 'dashboard',
-    component: DashboardComponent
+    loadComponent: () => import('../PAGES/dashboard/dashboard.component').then(m => m.DashboardComponent)
   },
   {
     path: 'daftar-kontak',
-    component: DaftarKontakComponent
+    loadComponent: () => import('../PAGES/daftar-kontak/daftar-kontak.component').then(m => m.DaftarKontakComponent)
   },
 ];
 export const MainLayoutRoutes = routes;
